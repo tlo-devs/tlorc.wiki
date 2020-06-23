@@ -27,5 +27,7 @@ import {TloHttp} from 'tlorc';
 
 const http = new TloHttp();
 http.get('https://jsonplaceholder.typicode.com/todos/1')
-  .then(data => console.log(data));
+  .then(data => {
+    // code here
+});
 ```
