@@ -3,6 +3,7 @@
 **Scroll to the bottom of the page for type definitions.**
 ***
 ### Getting started
+
 ```js
 import {TloEventWrapper} from "tlorc";
 
@@ -12,20 +13,69 @@ const homeEl = document.getElementById('home');
 const homeWrapper = new TloEventWrapper(homeEl);
 ```
 
-* **TloEventWrapper**
+***
+### Constructor
 
-`new TloEventWrapper(element: HTMLElement | Window)`\
+`new TloEventWrapper(element: HTMLElement | Window)`
+
 The constructor has 1 required argument - the element the events will be connected to.
 
+***
+### Methods 
+All instance methods return their TloEventWrapper instance (`this`), meaning it is possible to chain them.
+
+
+_Example_
+```ts
+const wrapper = new TloEventWrapper(window);
+wrapper
+  .add(['mousedown', 'keypress'], () => /*...*/)
+  .throttle('resize', () => /*...*/);
+```
 
 * **add**
 
-`TloEventWrapper.prototype.add(types: TloEventTypeParameter)`
+Adds standard event listeners.
 
+`TloEventWrapper.prototype.add(types: TloEventTypeParameter, callback: (event: Event) => TloEventWrapper)`
+
+
+_Example_
 ```ts
 const appEl = document.getElementById('app');
 const appWrapper = new TloEventWrapper(appEl);
-appWrapper.add('scroll', event => {
+appWrapper.add({type: 'keypress', useCapture: true}, event => {
+  console.log(event);
+});
+```
+
+* **throttle**
+
+Adds event listeners which will only trigger the callback once every specified amount of time (default is 100ms).
+
+`TloEventWrapper.prototype.throttle(types: TloEventTypeParameter, callback: (event: Event) => TloEventWrapper, throttleTime = 100)`
+
+
+_Example_
+```ts
+const windowWrapper = new TloEventWrapper(window);
+windowWrapper.throttle('resize', () => {
+  console.log(window.innerWidth);
+}, 150);
+```
+
+* **debounce**
+
+Adds event listeners which will only trigger after the events stop emitting for a specified amount of time (default is 200ms).
+
+`TloEventWrapper.prototype.debounce(types: TloEventTypeParameter, callback: (event: Event) => TloEventWrapper, debounceTime = 200)`
+
+
+_Example_
+```ts
+const userInputEl = document.getElementsByClassName('user-input')[0];
+const sideToggleWrapper = new TloEventWrapper(userInputEl);
+sideToggleWrapper.debounce('keypress', event => {
   console.log(event);
 });
 ```
@@ -36,4 +86,4 @@ appWrapper.add('scroll', event => {
 | name | type |
 | --- | --- |
 | `TloEventTypeParameter` | `string or Array<string> or TloTypeWithOptions or Array<TloTypeWithOptions>` |
-| `TloTypeWithOptions` | `{ type: string, useCapture: boolean }` |
+| `TloTypeWithOptions` | `{ type: string, useCapture?: boolean }` |
