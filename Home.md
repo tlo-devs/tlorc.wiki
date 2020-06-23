@@ -9,7 +9,7 @@ or to install it globally:\
 
 **Here are some basic examples on how to use the library:**
 
-TloEventWrapper:
+_TloEventWrapper_
 ```js
 import {TloEventWrapper} from 'tlorc';
 
@@ -21,7 +21,7 @@ tloEvent.throttle('scroll', () => {
 });
 ```
 
-TloHttp:
+_TloHttp_
 ```js
 import {TloHttp} from 'tlorc';
 
