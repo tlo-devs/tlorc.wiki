@@ -37,7 +37,7 @@ wrapper
 
 Adds standard event listeners.
 
-`TloEventWrapper.prototype.add(types: TloEventTypeParameter, callback: (event: Event) => TloEventWrapper)`
+`TloEventWrapper.prototype.add(types: TloEventTypeParameter, callback: (event: Event) => void) => TloEventWrapper`
 
 
 _Example_
@@ -53,7 +53,7 @@ appWrapper.add({type: 'keypress', useCapture: true}, event => {
 
 Adds event listeners which will only trigger the callback once every specified amount of time (default is 100ms).
 
-`TloEventWrapper.prototype.throttle(types: TloEventTypeParameter, callback: (event: Event) => TloEventWrapper, throttleTime = 100)`
+`TloEventWrapper.prototype.throttle(types: TloEventTypeParameter, callback: (event: Event) => void, throttleTime = 100) => TloEventWrapper`
 
 
 _Example_
@@ -68,7 +68,7 @@ windowWrapper.throttle('resize', () => {
 
 Adds event listeners which will only trigger after the events stop emitting for a specified amount of time (default is 200ms).
 
-`TloEventWrapper.prototype.debounce(types: TloEventTypeParameter, callback: (event: Event) => TloEventWrapper, debounceTime = 200)`
+`TloEventWrapper.prototype.debounce(types: TloEventTypeParameter, callback: (event: Event) => void, debounceTime = 200) => TloEventWrapper`
 
 
 _Example_
@@ -78,6 +78,36 @@ const sideToggleWrapper = new TloEventWrapper(userInputEl);
 sideToggleWrapper.debounce('keypress', event => {
   console.log(event);
 });
+```
+
+* **remove**
+
+Removes specified event listeners.
+
+`TloEventWrapper.prototype.remove(types: string | Array<string>) => TloEventWrapper`
+
+
+_Example_
+```ts
+new TloEventWrapper(window)
+  .add('click', () => /*...*/)
+  .remove('click');
+```
+
+* **removeAll**
+
+Removes all event listeners added to the element via this TloEventWrapper instance.
+
+`TloEventWrapper.prototype.removeAll() => TloEventWrapper`
+
+
+_Example_
+```ts
+const windowWrapper = new TloEventWrapper(window)
+  .add([{type: 'mousedown', useCapture: true}, {type: 'keypress', useCapture: true}], () => /*...*/)
+  .throttle('resize', () => /*...*/)
+
+setTimeout(()= > windowWrapper.removeAll(), 20000);
 ```
 
 ***
