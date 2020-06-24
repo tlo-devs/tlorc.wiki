@@ -1,6 +1,5 @@
 **TloEventWrapper** is a DOM event handler. It helps manage the events in an elegant way and provides useful methods for common operations such as **debounce**.
 
-**Scroll to the bottom of the page for type definitions.**
 ***
 ### Getting started
 
@@ -109,11 +108,3 @@ const windowWrapper = new TloEventWrapper(window)
 
 setTimeout(()= > windowWrapper.removeAll(), 20000);
 ```
-
-***
-### Type definitions
-
-| name | type |
-| --- | --- |
-| `TloEventTypeParameter` | `string or Array<string> or TloTypeWithOptions or Array<TloTypeWithOptions>` |
-| `TloTypeWithOptions` | `{ type: string, useCapture?: boolean }` |
