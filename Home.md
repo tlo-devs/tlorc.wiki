@@ -4,9 +4,6 @@ Here you will find all the features available in the library and examples on how
 If you do not have tlorc installed yet, just do:\
 `npm install -s tlorc`
 
-or to install it globally:\
-`npm install -g tlorc`
-
 **Here are some basic examples on how to use the library:**
 
 _TloEventWrapper_
